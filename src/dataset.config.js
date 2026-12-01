@@ -1,4 +1,5 @@
 import { exhibitionConfig } from '@museumwnf/viewer-layout/dxa'
+import siteChoices from './exhibition.json'
 
 // The whole declaration of this website: a DXA exhibition, whose pages,
 // shell, menu, sponsor strip and legacy redirects are the family's
@@ -19,6 +20,14 @@ import { exhibitionConfig } from '@museumwnf/viewer-layout/dxa'
 // against your published `items.json`. Otherwise leave it empty.
 export const noticeProjects = []
 
+// This website's own files: the logo (`logo_black.png`), the banner and home
+// pictures, the sponsor logos, anything the pages show that isn't the
+// exhibition's own data. Put them under theme/assets/ and name them by their
+// path there (`home.jpg`, `sponsors/unaoc.png`).
+const chrome = import.meta.glob('../theme/assets/**/*.{jpg,jpeg,png,gif,svg}', {
+  eager: true, query: '?url', import: 'default',
+})
+
 export default exhibitionConfig({
   // The dataset package this website renders. Must match the alias in
   // vite.config.js and the dependency in package.json.
@@ -37,4 +46,11 @@ export default exhibitionConfig({
 
   // The credits page's body.
   creditsBody: '__SITE_NAMESPACE__.credits.body',
+
+  chrome,
+
+  // The site's own choices, in src/exhibition.json (README, step 4): an
+  // exhibition made in the inventory's panel sets them there; one re-created
+  // from legacy leaves the file empty, as its package carries them.
+  ...siteChoices,
 })
