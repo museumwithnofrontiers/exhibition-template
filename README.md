@@ -61,6 +61,13 @@ exporter. Have that done and the package's version on hand before step 3
 below — this template refuses to install without it (see
 `scripts/check-placeholders.js`).
 
+**An exhibition made in the inventory's panel** (not re-created from
+legacy) gets its package from the `collection-site` exporter instead:
+inventory-app's
+[`docs/deployment/new-collection-site.md`](https://github.com/museumwithnofrontiers/inventory-app/blob/main/docs/deployment/new-collection-site.md)
+is its whole recipe. The package follows the same exhibition contract, so
+the steps below are the same; step 4 adds the site's own choices.
+
 ### 1. Use this template
 
 On this repository's GitHub page: **Use this template → Create a new
@@ -124,6 +131,37 @@ comment (fetch
 `https://unpkg.com/@museumwnf/<dataset>-data@latest/items.json`). The source
 chips need nothing: they come from each project's `home_site` in the
 package's `manifest.projects`.
+
+An exhibition made in the panel sets its own choices in
+`src/exhibition.json` (it can be edited on GitHub, like the texts). An
+exhibition re-created from legacy leaves it `{}`: its package carries them.
+For example:
+
+```json
+{
+  "legacyRoutes": false,
+  "home": { "item": "<item id>" },
+  "banner": { "item": "<item id>", "image": "banner.jpg" },
+  "timeline": "site",
+  "popup": { "body": "<namespace>.popup.body" },
+  "hiddenPartners": []
+}
+```
+
+- `legacyRoutes: false`: a new exhibition has no legacy addresses to
+  redirect.
+- `home` and `banner`: the item whose picture is shown (its first) and
+  whose sheet captions it; `image`, a file under `theme/assets/`, shows that
+  file instead.
+- `timeline`: `"site"` for the exhibition's own chronology, `"country"`
+  for the worldwide one, `false` for no Timeline menu entry.
+- `popup`: a welcome notice, the entry of `locales/<lang>.json` holding its
+  Markdown; `false` for none.
+- `hiddenPartners`: partner ids left off the partner lists.
+
+Its package has no `home_site`, so a project's source chip, if wanted, is a
+`projectColors` entry in `src/dataset.config.js`. viewer-layout's README,
+"An exhibition's own choices", is the reference.
 
 Unlike the gallery template, `tests/smoke.test.js` needs no per-site picks:
 it runs the exhibition family's smoke test (`describeExhibitionSmoke`, from
@@ -245,8 +283,9 @@ merge automatically. For real design work, use the live preview:
    automatically. Change the palette in `tokens.css`, or set any token of
    the family's theme there again — every one, and what it does, is listed
    in `node_modules/@museumwnf/viewer-layout/src/tokens.reference.css`; put images
-   into `theme/assets/` and reference them from the theme's own CSS (the
-   banner and the sponsor logos come from the dataset). Anything a token
+   into `theme/assets/` and reference them from the theme's own CSS, or
+   from `src/dataset.config.js` for the home picture and the banner (a
+   re-created legacy exhibition takes those from its dataset). Anything a token
    cannot express goes into `overrides.css`. A change to a layout component itself
    is a request for the `viewer-layout` package — open an issue there and a
    developer pairs on it.
