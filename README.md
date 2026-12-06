@@ -125,12 +125,9 @@ was skipped.
 
 ### 4. The curatorial picks
 
-`src/dataset.config.js`'s `noticeProjects` names the projects whose item
-sheets carry legacy's Explore-partner notice — see its `TODO(dataset):`
-comment (fetch
-`https://unpkg.com/@museumwnf/<dataset>-data@latest/items.json`). The source
-chips need nothing: they come from each project's `home_site` in the
-package's `manifest.projects`.
+The Explore-partner notice and the source chips need nothing: the package
+carries each item's `notice` and each project's `home_site` in
+`manifest.projects` (inventory-app pass 6).
 
 An exhibition made in the panel sets its own choices in
 `src/exhibition.json` (it can be edited on GitHub, like the texts). An
